@@ -13,7 +13,7 @@ redirect_from:
 
 ## Conference Publications
 
-1. **Giacomo Benedetti**, Oreofe Solarin, Courtney Miller, Greg Tystahl, William Enck, Christian&nbsp;Kästner, Alexandros Kapravelos, Alessio Merlo, and Luca Verderame, **An Empirical Study on Reproducible Packaging in Open-Source Ecosystems**, in *Proceedings of the IEEE/ACM International Conference on Software Engineering (ICSE)*, 2025.
+1. **Giacomo Benedetti**, Oreofe Solarin, Courtney Miller, Greg Tystahl, William Enck, Christian&nbsp;Kästner, Alexandros Kapravelos, Alessio Merlo, and Luca Verderame, **An Empirical Study on Reproducible Packaging in Open-Source Ecosystems**, in *Proceedings of the IEEE/ACM International Conference on Software Engineering (ICSE)*, 2025. [\[PDF\]](/files/icse25.pdf)
 
 1. **Giacomo Benedetti**, Serena Cofano, Alessandro Brighente, and Mauro Conti, **The Impact of SBOM Generators on Vulnerability Assessment in Python: A Comparison and a Novel Approach**, in *Proceedings of the International Conference on Applied Cryptography and Network Security*, 2025. [\[PDF\]](/files/acns25.pdf)
 

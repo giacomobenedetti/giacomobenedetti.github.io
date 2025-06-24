@@ -24,11 +24,11 @@ author:
   avatar           : "profile.jpeg"
   name             : "Giacomo Benedetti"
   pronouns         : # example: "she/her"  
-  bio              : "Postdoctoral Research at IMATI-CNR"
+  bio              : "Postdoctoral Researcher at IMATI-CNR"
   location         : "Genoa, Italy"
   employer         : "CNR"
   uri              : # URL
-  email            : "giacomo.bndt@gmail.com" 
+  email            : "giacomo.benedetti@ge.imati.cnr.it" 
 
   # Academic websites
   arxiv            : # URL - Update with the correct link to your profile
@@ -37,6 +37,7 @@ author:
   semantic         : # URL
   researchgate     : # URL
   scopus           : # URL
+  dblp             : "https://dblp.org/pid/326/1643.html"
 
   # Repositories and software development
   github           : "giacomobenedetti"

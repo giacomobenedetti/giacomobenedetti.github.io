@@ -13,6 +13,9 @@ redirect_from:
 
 ## Conference Publications
 
+1. Luca Verderame, Giorgia Bolognesi, Enrico Pezzano, Massimiliano Rak, Alberto Falcone, **Giacomo Benedetti**, Massimo Guarascio, Luca Caviglione, Roberto Carbone, Roberto Doriguzzi-Corin, Maurizio Giacobbe, Giovanni Merlino, Antonio Puliafito, Massimiliano Baldo, Marino Miculan, Vincenzo Riccio, Massimo Ficco, **From Edge to Cloud: Securing Distributed Containerized Applications**, in *Proceedings of IEEE European Symposium on Security and Privacy Workshops (EuroS&PW)*, 2025. [\[PDF\]](https://doi.org/10.1109/EuroSPW67616.2025.00077)
+
+1. **Giacomo Benedetti**, Luca Caviglione, Alberto Falcone, Massimo Ficco, Massimo Guarascio, Antonio Guerriero, **Detecting DDoS Attacks in Microservice Architectures via AI-Based Agents**, in *International Conference on Computational Science and Its Applications Workshops (ICCSA)*, 2025. [\[PDF\]](https://doi.org/10.1007/978-3-031-97603-2_1)
 1. Diego Soi, Silvia Lucia Sanna, **Giacomo Benedetti**, Angelica Liguori, Leonardo Regano, Luca Caviglione, and Giorgio Giacinto, **Analysis and Detection of Android Stegomalware: the Impact of the Loading Stage**, in *Proceedings of the 2025 ACM Workshop on Information Hiding and Multimedia Security (IH&MMSEC '25)*, 2025 [\[PDF\]](https://doi.org/10.1145/3733102.3733122)
 
 1. **Giacomo Benedetti**, Oreofe Solarin, Courtney Miller, Greg Tystahl, William Enck, Christian&nbsp;Kästner, Alexandros Kapravelos, Alessio Merlo, and Luca Verderame, **An Empirical Study on Reproducible Packaging in Open-Source Ecosystems**, in *Proceedings of the IEEE/ACM International Conference on Software Engineering (ICSE)*, 2025. [\[PDF\]](/files/icse25.pdf)

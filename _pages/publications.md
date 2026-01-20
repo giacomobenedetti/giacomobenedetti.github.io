@@ -9,6 +9,9 @@ redirect_from:
 
 ## Journal Publications
 
+1. **Giacomo Benedetti**, Luca Caviglione, Carmela Comito, Alberto Falcone, Massimo Guarascio, **Deobfuscation of JavaScript Code and Identification of Security Weaknesses Through Large Language Models**, in _Future Generation Computer Systems_, 2025. [\[PDF\]](https://doi.org/10.1016/j.future.2025.108318)
+
+
 1. Laurie Williams, **Giacomo Benedetti**, Sivana Hamer, Ranindya Paramitha, Imranur Rahman, Mahzabin Tamanna, Greg Tystahl, Nusrat Zahan, Patrick Morrison, Yasemin Acar, Michel Cukier, Christian Kästner, Alexandros Kapravelos, Dominik Wermke, and William Enck, **Research directions in software supply chain security**, in _ACM Trans. Softw. Eng. Methodol. (TOSEM)_, 2025. [\[PDF\]](https://dl.acm.org/doi/pdf/10.1145/3714464)
 
 ## Conference Publications
@@ -29,3 +32,7 @@ redirect_from:
 1. **Giacomo Benedetti**, Luca Verderame, and Alessio Merlo, **Automatic Security Assessment of GitHub Actions Workflows**, in *Proceedings of the ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses (SCORED)*, 2022. [\[PDF\]](/files/scored22.pdf)
 
 1. **Giacomo Benedetti**, Luca Verderame, and Alessio Merlo, **Alice in (Software Supply) Chains: Risk Identification and Evaluation**, in *Proceedings of Quality of Information and Communications Technology (QUATIC)*, 2022. [\[PDF\]](/files/quatic22.pdf)
+
+## Thesis Dissertation
+
+- **Giacomo Benedetti**, _Improving Transparency, Trust, and Automation in the Software Supply Chain_, 2025. [\[\[PDF\]](https://tesidottorato.depositolegale.it/bitstream/20.500.14242/193708/1/phdunige_4323013.pdf)

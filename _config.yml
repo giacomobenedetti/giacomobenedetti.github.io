@@ -26,7 +26,7 @@ author:
   pronouns         : # example: "she/her"  
   bio              : "Postdoctoral Researcher at VUB"
   location         : "Brussels, Belgium"
-  employer         : "CNR"
+  # employer         : "CNR"
   uri              : # URL
   email            : "giacomo.renato.benedetti@vub.be" 
 

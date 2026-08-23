@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { collaborationStatement, researchTopics } from '../content/research';
+import { publications, topicLabels } from '../content/publications';
+
+const publicationById = new Map(publications.map((publication) => [publication.id, publication]));
+---
+
+<BaseLayout
+  title="Research"
+  description="Research interests and current work by Giacomo Benedetti in software supply chain security, reproducible builds, dependency analysis, and AI-assisted security analysis."
+  keywords={['research interests', 'dependency analysis', 'AI security analysis', 'CI/CD security']}
+>
+  <header class="page-header">
+    <h1>Research interests</h1>
+    <p>
+      I work on software security problems that sit at the intersection of software ecosystems,
+      automation, transparency, and empirical analysis.
+    </p>
+  </header>
+
+  <div class="topic-list">
+    {researchTopics.map((topic) => (
+      <article class="topic-panel" id={topic.id}>
+        <div>
+          <span class="badge">{topicLabels[topic.id] ?? topic.title}</span>
+          <h2>{topic.title}</h2>
+        </div>
+        <div class="topic-body">
+          <section>
+            <h3>Problem statement</h3>
+            <p>{topic.problem}</p>
+          </section>
+          <section>
+            <h3>Current effort</h3>
+            <p>{topic.effort}</p>
+          </section>
+        </div>
+        <div class="related-publications">
+          <h3>Related publications</h3>
+          <ul>
+            {topic.publicationIds.map((id) => {
+              const publication = publicationById.get(id);
+              return publication ? (
+                <li>
+                  <a href="/publications/">{publication.title}</a>
+                  <span>{publication.year}</span>
+                </li>
+              ) : null;
+            })}
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="callout">
+    <h2>Collaborations</h2>
+    <p>{collaborationStatement}</p>
+    <a href="mailto:giacomo.renato.benedetti@vub.be" class="text-link">Start a conversation</a>
+  </section>
+</BaseLayout>

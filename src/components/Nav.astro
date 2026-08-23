@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../content/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="site-nav" aria-label="Primary navigation">
+  <a class="brand" href="/" aria-label={`${site.title} home`}>
+    <span>{site.title}</span>
+  </a>
+  <div class="nav-links">
+    {site.navigation.map((item) => {
+      const active = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+      return (
+        <a href={item.href} class:list={['nav-link', { active }]} aria-current={active ? 'page' : undefined}>
+          <Icon name={item.icon} />
+          <span>{item.label}</span>
+        </a>
+      );
+    })}
+  </div>
+</nav>

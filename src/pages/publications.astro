@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publicationCategories, publications, topicLabels } from '../content/publications';
+
+const topics = Array.from(new Set(publications.map((publication) => publication.topic)));
+---
+
+<BaseLayout
+  title="Publications"
+  description="Publications by Giacomo Benedetti, including papers on software supply chain security, reproducible builds, SBOM analysis, and software security."
+  keywords={['academic publications', 'BibTeX', 'SBOM', 'open-source ecosystems']}
+>
+  <header class="page-header">
+    <h1>Publications</h1>
+  </header>
+
+  <div class="filter-bar" aria-label="Publication topic filters">
+    <button class="filter-button active" type="button" data-topic-filter="all">All topics</button>
+    {topics.map((topic) => (
+      <button class="filter-button" type="button" data-topic-filter={topic}>{topicLabels[topic] ?? topic}</button>
+    ))}
+  </div>
+
+  <div class="publication-groups">
+    {Object.entries(publicationCategories).map(([category, label]) => {
+      const categoryPublications = publications.filter((publication) => publication.category === category);
+      return (
+        <section class="publication-section" data-publication-section>
+          <h2>{label}</h2>
+          <div class="publication-list">
+            {categoryPublications.map((publication) => (
+              <article class="publication-card" data-topic={publication.topic}>
+                <div class="publication-heading">
+                  <span class="badge">{topicLabels[publication.topic] ?? publication.topic}</span>
+                  <span class="year">{publication.year}</span>
+                </div>
+                <h3>{publication.title}</h3>
+                <p class="authors">{publication.authors}</p>
+                <p class="venue">{publication.venue}, {publication.year}</p>
+                <div class="publication-actions">
+                  {publication.pdf ? <a href={publication.pdf}>PDF</a> : null}
+                  {publication.resources?.map((resource) => <a href={resource.href}>{resource.label}</a>)}
+                  <button type="button" class="copy-button" data-bibtex={publication.bibtex}>Copy BibTeX</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <script>
+    const filterButtons = Array.from(document.querySelectorAll('[data-topic-filter]'));
+    const publicationCards = Array.from(document.querySelectorAll('[data-topic]'));
+    const publicationSections = Array.from(document.querySelectorAll('[data-publication-section]'));
+    const copyButtons = Array.from(document.querySelectorAll('.copy-button'));
+
+    function updateSections() {
+      publicationSections.forEach((section) => {
+        const hasVisibleCard = Array.from(section.querySelectorAll('[data-topic]')).some(
+          (card) => !card.hasAttribute('hidden'),
+        );
+        section.toggleAttribute('hidden', !hasVisibleCard);
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedTopic = button.getAttribute('data-topic-filter');
+
+        filterButtons.forEach((candidate) => {
+          candidate.classList.toggle('active', candidate === button);
+        });
+
+        publicationCards.forEach((card) => {
+          const shouldShow = selectedTopic === 'all' || card.getAttribute('data-topic') === selectedTopic;
+          card.toggleAttribute('hidden', !shouldShow);
+        });
+
+        updateSections();
+      });
+    });
+
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', async () => {
+        const originalLabel = button.textContent ?? 'Copy BibTeX';
+        const bibtex = button.getAttribute('data-bibtex') ?? '';
+        try {
+          await navigator.clipboard.writeText(bibtex);
+          button.textContent = 'Copied';
+          button.classList.add('copied');
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+        window.setTimeout(() => {
+          button.textContent = originalLabel;
+          button.classList.remove('copied');
+        }, 1800);
+      });
+    });
+  </script>
+</BaseLayout>

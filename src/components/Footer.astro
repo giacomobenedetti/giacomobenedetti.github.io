@@ -1,0 +1,7 @@
+---
+const { lastUpdated } = Astro.props;
+---
+
+<footer class="site-footer">
+  <span>Last website edit: <time datetime={lastUpdated}>{lastUpdated}</time></span>
+</footer>

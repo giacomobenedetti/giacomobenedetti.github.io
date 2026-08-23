@@ -503,7 +503,7 @@ h3 {
   }
 
   .filter-bar {
-    top: 7rem;
+    position: static;
   }
 }
 

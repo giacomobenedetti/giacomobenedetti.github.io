@@ -1,26 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { collaborationStatement, researchTopics } from '../content/research';
+import { collaborationStatement, researchManifesto, researchTopics } from '../content/research';
 import { publications, topicLabels } from '../content/publications';
 
 const publicationById = new Map(publications.map((publication) => [publication.id, publication]));
+const isPublication = (publication: (typeof publications)[number] | undefined): publication is (typeof publications)[number] =>
+  publication !== undefined;
 ---
 
 <BaseLayout
   title="Research"
-  description="Research interests and current work by Giacomo Benedetti in software supply chain security, reproducible builds, dependency analysis, and AI-assisted security analysis."
-  keywords={['research interests', 'dependency analysis', 'AI security analysis', 'CI/CD security']}
+  description="Research interests of Giacomo Benedetti in software supply-chain security, dependency management, GitHub Actions security, formal supply-chain representations, and reproducible builds."
+  keywords={['research interests', 'dependency management', 'GitHub Actions security', 'formal methods', 'CI/CD security']}
 >
   <header class="page-header">
     <h1>Research interests</h1>
-    <p>
-      I work on software security problems that sit at the intersection of software ecosystems,
-      automation, transparency, and empirical analysis.
-    </p>
+    {researchManifesto.map((paragraph) => <p>{paragraph}</p>)}
   </header>
 
   <div class="topic-list">
-    {researchTopics.map((topic) => (
+    {researchTopics.map((topic) => {
+      const relatedPublications = topic.publicationIds
+        .map((id) => publicationById.get(id))
+        .filter(isPublication);
+
+      return (
       <article class="topic-panel" id={topic.id}>
         <div>
           <span class="badge">{topicLabels[topic.id] ?? topic.title}</span>
@@ -28,30 +32,31 @@ const publicationById = new Map(publications.map((publication) => [publication.i
         </div>
         <div class="topic-body">
           <section>
-            <h3>Problem statement</h3>
+            <h3>Why it matters</h3>
             <p>{topic.problem}</p>
           </section>
           <section>
-            <h3>Current effort</h3>
+            <h3>Questions I am interested in</h3>
             <p>{topic.effort}</p>
           </section>
         </div>
         <div class="related-publications">
           <h3>Related publications</h3>
-          <ul>
-            {topic.publicationIds.map((id) => {
-              const publication = publicationById.get(id);
-              return publication ? (
+          {relatedPublications.length > 0 ? (
+            <ul>
+              {relatedPublications.map((publication) => (
                 <li>
                   <a href="/publications/">{publication.title}</a>
                   <span>{publication.year}</span>
                 </li>
-              ) : null;
-            })}
-          </ul>
+              ))}
+            </ul>
+          ) : (
+            <p class="meta">Selected publications will be added as this direction develops.</p>
+          )}
         </div>
       </article>
-    ))}
+    )})}
   </div>
 
   <section class="callout">

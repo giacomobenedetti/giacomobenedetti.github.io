@@ -21,6 +21,9 @@ export const publicationCategories: Record<PublicationCategory, string> = {
 
 export const topicLabels: Record<string, string> = {
   'supply-chain-security': 'Supply Chain Security',
+  'github-actions-security': 'GitHub Actions Security',
+  'formal-supply-chain-representation': 'Formal Supply Chains',
+  'dependency-management': 'Dependency Management',
   'reproducible-builds': 'Reproducible Builds',
   'dependency-debloating': 'Dependency Analysis',
   'ai-security-analysis': 'AI Security Analysis',
